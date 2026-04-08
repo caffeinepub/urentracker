@@ -1,0 +1,124 @@
+type WeeklyTotals = 
+ record {
+   totalBetaaldVerlof: nat;
+   totalKmEigenAuto: nat;
+   totalOnbetaaldVerlof: nat;
+   totalReisuren: nat;
+   totalUren: nat;
+   totalZiek: nat;
+ };
+type WeekKey = 
+ record {
+   week: nat;
+   year: nat;
+ };
+type UserPublic = 
+ record {
+   id: UserId;
+   name: text;
+   registeredAt: Timestamp;
+   role: Role;
+ };
+type UserId = principal;
+type UpdateTimesheetRequest = 
+ record {
+   entries: vec DayEntry;
+   weekKey: WeekKey;
+ };
+type Timestamp = int;
+type TimesheetSummary = 
+ record {
+   employeeId: UserId;
+   employeeName: text;
+   status: TimesheetStatus;
+   totals: WeeklyTotals;
+   weekKey: WeekKey;
+ };
+type TimesheetStatus = 
+ variant {
+   draft;
+   submitted;
+ };
+type TimesheetRow = 
+ record {
+   betaaldVerlof: nat;
+   kmEigenAuto: nat;
+   onbetaaldVerlof: nat;
+   reisuren: nat;
+   uren: nat;
+   werkadres: text;
+   ziek: nat;
+ };
+type TimesheetPublic = 
+ record {
+   createdAt: Timestamp;
+   employeeId: UserId;
+   entries: vec DayEntry;
+   status: TimesheetStatus;
+   submittedAt: opt Timestamp;
+   weekKey: WeekKey;
+ };
+type Role = 
+ variant {
+   employee;
+   project_leader;
+ };
+type RegisterUserRequest = 
+ record {
+   name: text;
+   role: Role;
+ };
+type DayOfWeek = 
+ variant {
+   friday;
+   monday;
+   thursday;
+   tuesday;
+   wednesday;
+ };
+type DayEntry = 
+ record {
+   dag: DayOfWeek;
+   row1: TimesheetRow;
+   row2: TimesheetRow;
+ };
+type CorrectTimesheetRequest = 
+ record {
+   employeeId: UserId;
+   entries: vec DayEntry;
+   reason: text;
+   weekKey: WeekKey;
+ };
+type AuditEntry = 
+ record {
+   action: AuditAction;
+   employeeId: UserId;
+   id: nat;
+   performedAt: Timestamp;
+   performedBy: UserId;
+   reason: opt text;
+   snapshotEntries: vec DayEntry;
+   weekKey: WeekKey;
+ };
+type AuditAction = 
+ variant {
+   correctedByLeader;
+   submitted;
+ };
+service : {
+  correctTimesheet: (req: CorrectTimesheetRequest) -> (TimesheetPublic);
+  getAuditTrail: (employeeId: UserId, weekKey: WeekKey) ->
+   (vec AuditEntry) query;
+  getEmployeeTimesheet: (employeeId: UserId, weekKey: WeekKey) ->
+   (opt TimesheetPublic) query;
+  getMyProfile: () -> (opt UserPublic) query;
+  getMyTimesheet: (weekKey: WeekKey) -> (TimesheetPublic);
+  getMyWeeklyTotals: (weekKey: WeekKey) -> (opt WeeklyTotals) query;
+  getUnsubmittedEmployees: (weekKey: WeekKey) -> (vec UserId) query;
+  getUser: (id: UserId) -> (opt UserPublic) query;
+  listTimesheetSummaries: (weekKey: WeekKey) -> (vec TimesheetSummary) query;
+  listUsers: () -> (vec UserPublic) query;
+  registerUser: (req: RegisterUserRequest) -> (UserPublic);
+  saveTimesheetEntries: (req: UpdateTimesheetRequest) -> (TimesheetPublic);
+  submitTimesheet: (weekKey: WeekKey) -> (TimesheetPublic);
+}

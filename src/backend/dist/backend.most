@@ -1,0 +1,81 @@
+// Version: 1.0.0
+type AuditAction__595905663 = {#correctedByLeader; #submitted};
+type AuditEntry__60967837 =
+  {
+    action : AuditAction__595905663;
+    employeeId : UserId__158757552;
+    id : Nat;
+    performedAt : Timestamp__301639476;
+    performedBy : UserId__158757552;
+    reason : ?Text;
+    snapshotEntries : [DayEntry__258993250];
+    weekKey : WeekKey__808101572
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DayEntry__258993250 =
+  {
+    dag : DayOfWeek__791624275;
+    row1 : TimesheetRow__420936424;
+    row2 : TimesheetRow__420936424
+  };
+type DayOfWeek__791624275 =
+  {#friday; #monday; #thursday; #tuesday; #wednesday};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Role__300349085 = {#employee; #project_leader};
+type TimesheetRow__420936424 =
+  {
+    betaaldVerlof : Nat;
+    kmEigenAuto : Nat;
+    onbetaaldVerlof : Nat;
+    reisuren : Nat;
+    uren : Nat;
+    werkadres : Text;
+    ziek : Nat
+  };
+type TimesheetStatus__1022049706 = {#draft; #submitted};
+type Timesheet__91566523 =
+  {
+    createdAt : Timestamp__301639476;
+    employeeId : UserId__158757552;
+    var entries : [DayEntry__258993250];
+    var status : TimesheetStatus__1022049706;
+    var submittedAt : ?Timestamp__301639476;
+    weekKey : WeekKey__808101572
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type User__98118558 =
+  {
+    id : UserId__158757552;
+    var name : Text;
+    registeredAt : Timestamp__301639476;
+    var role : Role__300349085
+  };
+type WeekKey__808101572 = {week : Nat; year : Nat};
+actor {
+  stable auditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__60967837]];
+      var elementIndex : Nat__490723111
+    };
+  stable timesheets :
+    {
+      var root :
+        Node__46230540<(UserId__158757552, WeekKey__808101572),
+                        Timesheet__91566523>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, User__98118558>;
+      var size : Nat__490723111
+    }
+};

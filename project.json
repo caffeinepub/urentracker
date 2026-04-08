@@ -1,0 +1,24 @@
+{
+  "overview": "UrenTracker is een urenregistratie-app voor PMA Schilders Vriezenveen. Werknemers loggen dagelijks hun uren in via een overzichtelijke urenstaat met automatische optelling. Projectleiders kunnen ingediende uren inzien en corrigeren.",
+  "features": [
+    "Dagelijkse urenregistratie (ma-vr) met 2 rijen per dag",
+    "Automatisch optellen van uren per kolom (Uren, Ziek, Verlof, KM, Reisuren)",
+    "Weeknummer, naam en jaar automatisch ingevuld",
+    "Indienen definitief — werknemer kan niet meer wijzigen na indiening",
+    "Uitnodigen van werknemers via inloglink met vooringevulde naam",
+    "Projectleider-dashboard met overzicht en correctiemogelijkheid",
+    "Audittrail van alle correcties",
+    "Vrijdag-herinnering als uren nog niet ingediend zijn",
+    "Volledig Nederlandstalige interface met PMA Schilders logo"
+  ],
+  "category": "productivity",
+  "tags": [
+    "urenregistratie",
+    "timesheet",
+    "werknemers",
+    "projectleider",
+    "dutch",
+    "schilders"
+  ],
+  "last_updated": "2026-04-08T04:53:55.257Z"
+}
